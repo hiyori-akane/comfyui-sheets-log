@@ -11,3 +11,7 @@
 - しくみの説明: [ComfyUIのAPIを直接叩いて、画像の生成条件をGoogleスプレッドシートに自動で記録する](https://zenn.dev/hiyori_akane/articles/comfyui-api-google-sheets-log)
 
 .env.example を .env にコピーして、自分のスプレッドシートのIDなどを入れてください。最初は --dry-run を付けて実行すると安全です。
+
+## ライセンス
+
+このリポジトリのスクリプトは MIT License（`LICENSE`）です。ComfyUI、Character Select SAA、gws CLI、モデルは含みません。それぞれのライセンスに従ってください。
