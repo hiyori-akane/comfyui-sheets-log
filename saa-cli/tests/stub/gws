@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""テスト用の偽 gws。
+
+受け取った引数を $STUB_LOG に記録し、サブコマンドに応じた固定 JSON を返す。
+Google に接続せずに、shell 版と Python 版が同じ gws コマンドを同じ順序で
+呼んでいるかを検証するために使う。
+"""
+
+import json
+import os
+import sys
+
+FAKE_FILE_ID = "FAKE_FILE_ID"
+FAKE_WEB_VIEW_LINK = f"https://drive.google.com/file/d/{FAKE_FILE_ID}/view"
+
+
+def main() -> int:
+    log = os.environ.get("STUB_LOG")
+    if not log:
+        print("STUB_LOG が設定されていません", file=sys.stderr)
+        return 1
+
+    args = sys.argv[1:]
+    with open(log, "a", encoding="utf-8") as fh:
+        fh.write("=== gws\n")
+        for arg in args:
+            fh.write(f"ARG\t{arg}\n")
+
+    if args[:2] == ["drive", "+upload"]:
+        response = {"id": FAKE_FILE_ID, "name": "stub.png"}
+    elif args[:3] == ["drive", "files", "get"]:
+        response = {"webViewLink": FAKE_WEB_VIEW_LINK}
+    elif args[:2] == ["sheets", "+append"]:
+        response = {"updates": {"updatedRows": 1}}
+    else:
+        print(f"未対応のサブコマンド: {' '.join(args)}", file=sys.stderr)
+        return 2
+
+    print(json.dumps(response, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
